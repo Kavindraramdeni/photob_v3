@@ -1,0 +1,26 @@
+{
+  "name": "photobooth-v3",
+  "version": "3.0.0",
+  "description": "Enhanced AI-powered photo booth with filters and effects",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'Build complete'",
+    "start": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "photobooth",
+    "ai",
+    "filters",
+    "camera"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

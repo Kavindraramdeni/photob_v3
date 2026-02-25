@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Photo Booth v3 - Enhanced</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📸</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📸 AI Photo Booth v3</h1>
+            <p class="subtitle">Capture, Filter, and Transform with AI</p>
+        </header>
+
+        <!-- Error Display -->
+        <div id="errorDisplay" class="error-display hidden">
+            <span class="error-icon">⚠️</span>
+            <span id="errorMessage"></span>
+            <button id="closeError" class="close-error">&times;</button>
+        </div>
+
+        <!-- Success Display -->
+        <div id="successDisplay" class="success-display hidden">
+            <span class="success-icon">✓</span>
+            <span id="successMessage"></span>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Camera Section -->
+            <div class="camera-section">
+                <div class="camera-container">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                    <div id="cameraOverlay" class="camera-overlay hidden">
+                        <div class="countdown" id="countdown"></div>
+                    </div>
+                </div>
+
+                <!-- Camera Controls -->
+                <div class="controls">
+                    <button id="startCamera" class="btn btn-primary">
+                        <span class="btn-icon">📷</span>
+                        Start Camera
+                    </button>
+                    <button id="switchCamera" class="btn btn-secondary" disabled>
+                        <span class="btn-icon">🔄</span>
+                        Switch Camera
+                    </button>
+                    <button id="captureBtn" class="btn btn-success" disabled>
+                        <span class="btn-icon">📸</span>
+                        Capture Photo
+                    </button>
+                    <button id="stopCamera" class="btn btn-danger" disabled>
+                        <span class="btn-icon">⏹️</span>
+                        Stop Camera
+                    </button>
+                </div>
+
+                <!-- Camera Settings -->
+                <div class="settings-panel">
+                    <h3>Camera Settings</h3>
+                    <div class="setting-item">
+                        <label for="countdown">Countdown Timer:</label>
+                        <select id="countdown-select">
+                            <option value="0">No countdown</option>
+                            <option value="3" selected>3 seconds</option>
+                            <option value="5">5 seconds</option>
+                            <option value="10">10 seconds</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="flashEnabled" checked>
+                            Camera Flash Effect
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters Section -->
+            <div class="filters-section">
+                <h3>Image Filters</h3>
+                <div class="filters-grid">
+                    <button class="filter-btn" data-filter="none">
+                        <span class="filter-preview">🖼️</span>
+                        <span class="filter-name">Original</span>
+                    </button>
+                    <button class="filter-btn" data-filter="grayscale">
+                        <span class="filter-preview">⚫</span>
+                        <span class="filter-name">Grayscale</span>
+                    </button>
+                    <button class="filter-btn" data-filter="sepia">
+                        <span class="filter-preview">🟤</span>
+                        <span class="filter-name">Sepia</span>
+                    </button>
+                    <button class="filter-btn" data-filter="invert">
+                        <span class="filter-preview">🔄</span>
+                        <span class="filter-name">Invert</span>
+                    </button>
+                    <button class="filter-btn" data-filter="blur">
+                        <span class="filter-preview">💨</span>
+                        <span class="filter-name">Blur</span>
+                    </button>
+                    <button class="filter-btn" data-filter="brightness">
+                        <span class="filter-preview">☀️</span>
+                        <span class="filter-name">Bright</span>
+                    </button>
+                    <button class="filter-btn" data-filter="contrast">
+                        <span class="filter-preview">🎨</span>
+                        <span class="filter-name">Contrast</span>
+                    </button>
+                    <button class="filter-btn" data-filter="saturate">
+                        <span class="filter-preview">🌈</span>
+                        <span class="filter-name">Saturate</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI Transform Section -->
+            <div class="ai-section">
+                <h3>AI Transformations</h3>
+                <div class="ai-controls">
+                    <textarea 
+                        id="aiPrompt" 
+                        placeholder="Describe how you want to transform your photo (e.g., 'make it look like a vintage polaroid', 'add cartoon style', 'oil painting effect')..."
+                        rows="3"
+                    ></textarea>
+                    <button id="transformBtn" class="btn btn-ai" disabled>
+                        <span class="btn-icon">🤖</span>
+                        <span id="transformBtnText">Transform with AI</span>
+                    </button>
+                    <div id="aiStatus" class="ai-status hidden"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <div class="gallery-section">
+            <div class="gallery-header">
+                <h3>Photo Gallery</h3>
+                <button id="clearGallery" class="btn btn-secondary btn-sm">
+                    <span class="btn-icon">🗑️</span>
+                    Clear All
+                </button>
+            </div>
+            <div id="gallery" class="gallery-grid">
+                <div class="empty-gallery">
+                    <span class="empty-icon">📷</span>
+                    <p>No photos yet. Start capturing!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ using AI | v3.0.0</p>
+            <p class="footer-links">
+                <a href="#" id="aboutLink">About</a> |
+                <a href="#" id="helpLink">Help</a> |
+                <a href="#" id="privacyLink">Privacy</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Image Preview Modal -->
+    <div id="imageModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <img id="modalImage" src="" alt="Preview">
+            <div class="modal-actions">
+                <button id="downloadImage" class="btn btn-primary">
+                    <span class="btn-icon">💾</span>
+                    Download
+                </button>
+                <button id="deleteImage" class="btn btn-danger">
+                    <span class="btn-icon">🗑️</span>
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
